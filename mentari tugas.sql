@@ -1,0 +1,11 @@
+SELECT idbarang, namabarang, hargabarang FROM stokbarang  WHERE namabarang LIKE 'sepatu%';
+SELECT idinvoice, tgl, penerima, tbayar FROM invoices WHERE alamat LIKE 'Denpasar%';
+SELECT idinvoice, kasir FROM invoices WHERE jam BETWEEN '09:00' AND '13:00' ORDER BY jam DESC;
+SELECT idinvoice, tgl, jam, kasir, tbayar, diskon FROM invoices WHERE penerima LIKE '%Sari%';
+SELECT * FROM invoices WHERE kasir IN ('Sandy', 'Yulia', 'Doni') ORDER BY tbayar DESC;
+SELECT * FROM stokbarang WHERE jenis NOT IN ('sepatu', 'sandal');
+SELECT * FROM invoices WHERE alamat NOT BETWEEN 'Denpasar' AND 'Gianyar';
+SELECT * FROM stokbarang WHERE jenis = 'sepatu' AND stok < 30;
+SELECT idbarang, qty FROM invoicedatail WHERE idbarang LIKE '___3%';
+SELECT idinvoice, tgl, jam, tbayar, diskon, kasir FROM invoices WHERE tgl BETWEEN '2026-11-01' AND '2026-11-30';
+SELECT SUM(tbayar) AS total_bayar, SUM(diskon) AS total_diskon FROM invoices WHERE kasir IN ('Sandy', 'Doni') AND alamat NOT BETWEEN 'Tabanan' AND 'Klungkung';
